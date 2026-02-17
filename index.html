@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطبيق تعلم قراءة الساعة</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI,Tahoma,sans-serif;
+    background:linear-gradient(135deg,#0a3d62,#1e90ff);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+}
+
+.container{
+    background:#0b2f4a;
+    width:100%;
+    max-width:420px;
+    padding:20px;
+    border-radius:22px;
+    box-shadow:0 15px 40px rgba(0,0,0,.45);
+    text-align:center;
+}
+
+h1{
+    font-size:20px;
+    font-weight:800;
+    margin-bottom:6px;
+}
+
+h2{
+    font-size:14px;
+    font-weight:400;
+    opacity:.9;
+    margin-bottom:16px;
+}
+
+input[type="time"]{
+    font-size:22px;
+    padding:8px 12px;
+    border-radius:12px;
+    border:none;
+    text-align:center;
+    margin-bottom:18px;
+}
+
+.clock{
+    position:relative;
+    width:72vw;
+    height:72vw;
+    max-width:260px;
+    max-height:260px;
+    margin:0 auto;
+    border:8px solid #4fc3f7;
+    border-radius:50%;
+    background:#f4f7f6;
+}
+
+.tick{
+    position:absolute;
+    width:3px;
+    height:14px;
+    background:#0a3d62;
+    top:50%;
+    left:50%;
+    transform-origin:50% 100%;
+    z-index:1;
+}
+
+.number{
+    position:absolute;
+    font-size:16px;
+    font-weight:bold;
+    color:#0a3d62;
+    transform:translate(-50%,-50%);
+    z-index:3;
+}
+
+.hour, .minute{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform-origin:bottom;
+    border-radius:4px;
+    z-index:4;
+}
+
+.hour{
+    width:6px;
+    height:38%;
+    background:#0a3d62;
+}
+
+.minute{
+    width:4px;
+    height:44%;
+    background:#1976d2;
+}
+
+.center{
+    width:12px;
+    height:12px;
+    background:#0a3d62;
+    border-radius:50%;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:5;
+}
+
+footer{
+    position:fixed;
+    bottom:10px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:12px;
+    color:#cfd8dc;
+    opacity:0.85;
+    text-align:center;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>مجموعة مدارس تاغلاست : فرعية حضرية</h1>
+    <h2>تطبيق تعليمي لتحويل الساعة الرقمية إلى الساعة الحائطية</h2>
+
+    <input type="time" id="timeInput" value="00:00">
+
+    <div class="clock" id="clock">
+        <div class="hour" id="h"></div>
+        <div class="minute" id="m"></div>
+        <div class="center"></div>
+    </div>
+</div>
+
+<footer>
+Application numérique à usage personnel -- préparé par Mounir Ibn el kadi, Année scolaire 2025/2026
+</footer>
+
+<script>
+const clock = document.getElementById("clock");
+
+for(let i = 1; i <= 12; i++){
+
+    const angleDeg = i * 30 - 90;
+    const angleRad = angleDeg * Math.PI / 180;
+
+    const tick = document.createElement("div");
+    tick.className = "tick";
+    tick.style.transform =
+        `rotate(${angleDeg}deg) translateY(-120px)`;
+    clock.appendChild(tick);
+
+    const number = document.createElement("div");
+    number.className = "number";
+
+    const r = 40; // r +++++ t and m 
+    number.style.left = 50 + r * Math.cos(angleRad) + "%";
+    number.style.top  = 50 + r * Math.sin(angleRad) + "%";
+    number.textContent = i;
+
+    clock.appendChild(number); // z++
+}
+
+function updateClock(){
+    const v = document.getElementById("timeInput").value;
+    if(!v) return;
+
+    const [h, m] = v.split(":").map(Number);
+
+    const hourAngle   = ((h % 12) + m / 60) * 30;
+    const minuteAngle = m * 6;
+
+    document.getElementById("h").style.transform =
+        `translate(-50%, -100%) rotate(${hourAngle}deg)`;
+
+    document.getElementById("m").style.transform =
+        `translate(-50%, -100%) rotate(${minuteAngle}deg)`;
+}
+
+document.getElementById("timeInput").addEventListener("input", updateClock);
+updateClock();
+</script>
+
+</body>
+</html>
